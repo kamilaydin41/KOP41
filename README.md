@@ -1,8 +1,10 @@
-# KOP41 v0.5.0
+# KOP41 v0.6.0
 
-Fotoğrafla kategori seçmeden otomatik atık tahmini: MobileNet browser-side classification, category mapping and sorting guidance. Also supports manual guide.
+Experimental category-free waste photo classification. Improves MobileNet top-5 label-to-waste mapping, adds a weighted category vote, low-confidence/unknown fallback, and clearer user guidance.
 
-## GitHub/Vercel
-Upload these files to the repository root. Static HTML/PWA; Vercel Framework Preset: Other, build command blank, output directory `.`.
+**Important limitation:** this release still uses general ImageNet MobileNet, not a waste-trained model. It is an experimental mapping improvement, not a genuine TrashNet-trained classifier. The UI avoids presenting low-weight results as reliable.
 
-Model loads from CDN on first use and requires internet. Mobile camera requires HTTPS. MobileNet is a general object classifier, not waste-specialized; results are suggestions and may be inaccurate.
+## Deploy with GitHub + Vercel
+Upload these files to the repository root and commit. Vercel should deploy automatically. Static app: Framework Preset Other, no build command, output directory `.`.
+
+Internet is required for TensorFlow.js and MobileNet on first load. Camera access requires HTTPS or localhost.
