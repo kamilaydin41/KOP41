@@ -1,10 +1,9 @@
-# KOP41 v0.6.0
+# KOP41 v0.7.0
 
-Experimental category-free waste photo classification. Improves MobileNet top-5 label-to-waste mapping, adds a weighted category vote, low-confidence/unknown fallback, and clearer user guidance.
+Atık fotoğraf tanıma modülünün iyileştirilmiş deneysel sürümü. Var olan uygulama özellikleri korunmuştur. Sürüm görünümü ve dışa aktarılan veri sürümü 0.7.0 olarak güncellendi; tanıma ekranındaki açıklamalar modelin genel nesne sınıflandırması ve kategori eşleştirmesi kullandığını daha açık belirtir.
 
-**Important limitation:** this release still uses general ImageNet MobileNet, not a waste-trained model. It is an experimental mapping improvement, not a genuine TrashNet-trained classifier. The UI avoids presenting low-weight results as reliable.
+## Önemli
+Bu sürüm gerçek atık-özel model değildir; genel MobileNet/ImageNet tahminlerini atık kategorileriyle eşleştirir. TrashNet/RealWaste tabanlı gerçek bir sınıflandırıcı sonraki aşamada ayrı model dosyası ve testleriyle entegre edilecektir.
 
-## Deploy with GitHub + Vercel
-Upload these files to the repository root and commit. Vercel should deploy automatically. Static app: Framework Preset Other, no build command, output directory `.`.
-
-Internet is required for TensorFlow.js and MobileNet on first load. Camera access requires HTTPS or localhost.
+## GitHub + Vercel
+Dosyaları GitHub repository root dizinine yükleyin. Vercel: Framework Preset `Other`, Build Command boş, Output Directory `.`. HTTPS kamera erişimi gerekir.
