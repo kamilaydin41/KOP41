@@ -1,1 +1,11 @@
-{"name":"KOP41","short_name":"KOP41","start_url":"./","display":"standalone","background_color":"#0b2118","theme_color":"#0b2118","description":"Fotoğrafla atık tanıma ve çevre katkı uygulaması","icons":[]}
+{
+  "name": "KOP41",
+  "short_name": "KOP41",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b2118",
+  "theme_color": "#0b2118",
+  "description": "Fotoğrafla atık tanıma ve çevre katkı uygulaması",
+  "icons": [],
+  "version": "0.7.1"
+}

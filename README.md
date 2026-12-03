@@ -1,9 +1,20 @@
-# KOP41 v0.7.0
+# KOP41 v0.8.0
 
-Atık fotoğraf tanıma modülünün iyileştirilmiş deneysel sürümü. Var olan uygulama özellikleri korunmuştur. Sürüm görünümü ve dışa aktarılan veri sürümü 0.7.0 olarak güncellendi; tanıma ekranındaki açıklamalar modelin genel nesne sınıflandırması ve kategori eşleştirmesi kullandığını daha açık belirtir.
+KOP41 sürdürülebilirlik ve atık ayrıştırma uygulaması.
 
-## Önemli
-Bu sürüm gerçek atık-özel model değildir; genel MobileNet/ImageNet tahminlerini atık kategorileriyle eşleştirir. TrashNet/RealWaste tabanlı gerçek bir sınıflandırıcı sonraki aşamada ayrı model dosyası ve testleriyle entegre edilecektir.
+## v0.8.0 – Atık türlerine özel görüntü sınıflandırma
+- Genel MobileNet ImageNet sınıflandırması kaldırıldı.
+- TrashNet üzerinde eğitilmiş MobileNetV2 ONNX modeli uygulamaya eklendi (`model.onnx`, yaklaşık 8.9 MB).
+- Kamera ve galeri görüntüleri aynı ONNX analiz hattını kullanır.
+- Modelin altı sınıfı: cardboard, glass, metal, paper, plastic, trash.
+- Giriş ön işleme model yapılandırmasıyla aynı: RGB, 224×224, NCHW, ImageNet mean/std.
+- Düşük güvenli tahminlerde kullanıcıya yeniden fotoğraf çekme önerilir.
 
-## GitHub + Vercel
-Dosyaları GitHub repository root dizinine yükleyin. Vercel: Framework Preset `Other`, Build Command boş, Output Directory `.`. HTTPS kamera erişimi gerekir.
+## Çalıştırma
+Statik dosyaları HTTPS üzerinden yayınlayın (GitHub Pages/Vercel vb.). Kamera erişimi için HTTPS gereklidir.
+ONNX Runtime Web CDN üzerinden yüklenir; ilk kullanımda model dosyası indirilir. Sonraki açılışlarda service worker model dosyasını önbelleğe alabilir.
+
+## Model ve sınırlamalar
+Model TrashNet veri kümesinde altı sınıf için eğitilmiştir. Kaynak model README'sinde test kümesi için %92.88 doğruluk ve %91.30 macro F1 bildirilmiştir. Bu metrikler uygulamanın gerçek saha başarısı garantisi değildir. Özellikle karışık atıklar, ambalaj üzerindeki kir, farklı ışık ve veri kümesinde az temsil edilen nesneler hataya neden olabilir. Pil ve elektronik atıklar ayrı sınıflar değildir; bu model bunları güvenilir biçimde tanıdığını iddia etmez.
+
+Model kaynak dosyaları ve yapılandırması kullanıcı tarafından sağlanmıştır. Ön işleme `config.json` ile uyumludur.
